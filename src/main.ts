@@ -29,7 +29,7 @@ buildScrollTimeline(bundle);
 initCursor();
 initReveals();
 initNav(lenis);
-initColorPicker(bundle.product);
+initColorPicker(bundle.hub, bundle.ring);
 
 runLoader(() => {
   ScrollTrigger.refresh();

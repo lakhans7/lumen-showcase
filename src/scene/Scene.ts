@@ -5,7 +5,11 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { createEnvironment } from "./environment";
-import { createProduct, type Product } from "./Product";
+import { createHub, type Hub } from "./Hub";
+import { createRing, type Ring } from "./Ring";
+import { createBlock, type Block } from "./Block";
+import { createNotifications, type Notifications } from "./Notifications";
+import { createJourney, type Journey } from "./Journey";
 
 const vignetteShader = {
   uniforms: {
@@ -39,7 +43,11 @@ export interface SceneBundle {
   renderer: THREE.WebGLRenderer;
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
-  product: Product;
+  hub: Hub;
+  ring: Ring;
+  block: Block;
+  notifications: Notifications;
+  journey: Journey;
   render(): void;
   resize(): void;
 }
@@ -106,8 +114,24 @@ export function createSceneBundle(canvas: HTMLCanvasElement): SceneBundle {
   const fill = new THREE.AmbientLight(0x8a90a8, 0.35);
   scene.add(fill);
 
-  const product = createProduct();
-  scene.add(product.group);
+  const hub = createHub();
+  scene.add(hub.group);
+
+  const ring = createRing();
+  ring.setOpacity(0);
+  scene.add(ring.group);
+
+  const block = createBlock();
+  block.setOpacity(0);
+  scene.add(block.group);
+
+  const notifications = createNotifications();
+  notifications.setOpacity(0);
+  scene.add(notifications.group);
+
+  const journey = createJourney();
+  journey.setOpacity(0);
+  scene.add(journey.group);
 
   const particles = createParticles();
   scene.add(particles);
@@ -142,10 +166,11 @@ export function createSceneBundle(canvas: HTMLCanvasElement): SceneBundle {
   function render() {
     const t = clock.getElapsedTime();
     particles.rotation.y = t * 0.015;
+    notifications.update(t);
     composer.render();
   }
 
   window.addEventListener("resize", resize);
 
-  return { renderer, scene, camera, product, render, resize };
+  return { renderer, scene, camera, hub, ring, block, notifications, journey, render, resize };
 }

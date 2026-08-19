@@ -163,6 +163,15 @@ body.cursor-hover .cursor-ring {
   outline: none;
 }
 
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* ---------- App / header / footer ---------- */
 
 #app {
@@ -246,13 +255,15 @@ body.cursor-hover .cursor-ring {
 }
 
 #hero .panel-inner,
-.panel-end .panel-inner {
+.panel-end .panel-inner,
+.panel-word .panel-inner {
   position: relative;
   z-index: 1;
 }
 
 #hero .panel-inner::before,
-.panel-end .panel-inner::before {
+.panel-end .panel-inner::before,
+.panel-word .panel-inner::before {
   content: "";
   position: absolute;
   inset: -15% -20%;
@@ -283,6 +294,42 @@ body.cursor-hover .cursor-ring {
 
 .panel-end .panel-inner {
   margin: 0 auto;
+}
+
+/* ---------- Word panels (big stacked statements) ---------- */
+
+.panel-word {
+  justify-content: center;
+  text-align: center;
+}
+
+.panel-word .panel-inner {
+  margin: 0 auto;
+}
+
+.panel-inner-wide {
+  max-width: 920px;
+}
+
+.word-line {
+  font-size: clamp(1.9rem, 5.2vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.65);
+}
+
+.word-line + .word-line {
+  margin-top: 0.4em;
+}
+
+.word-line-muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.display-tight {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
 }
 
 .eyebrow {
@@ -345,6 +392,17 @@ body.cursor-hover .cursor-ring {
   margin-left: auto;
 }
 
+.body-text.voiceover {
+  font-style: italic;
+  color: rgba(244, 242, 238, 0.7);
+}
+
+.body-text.centered {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 46ch;
+}
+
 /* reveal-on-scroll base state (GSAP animates from this) */
 .reveal {
   opacity: 0;
@@ -386,7 +444,7 @@ body.cursor-hover .cursor-ring {
   display: flex;
   gap: 0.9rem;
   margin-top: 2rem;
-  justify-content: flex-end;
+  justify-content: center;
 }
 
 .swatch {
@@ -394,7 +452,7 @@ body.cursor-hover .cursor-ring {
   height: 34px;
   border-radius: 50%;
   background: var(--sw);
-  border: 2px solid transparent;
+  border: 2px solid rgba(244, 242, 238, 0.25);
   cursor: pointer;
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
@@ -425,6 +483,28 @@ body.cursor-hover .cursor-ring {
 .cta-button:hover {
   transform: scale(1.05);
   background: var(--accent);
+}
+
+.cta-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-row .cta-button {
+  margin-top: 0;
+}
+
+.cta-button-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+.cta-button-ghost:hover {
+  background: rgba(244, 242, 238, 0.08);
+  color: var(--fg);
 }
 
 /* ---------- Responsive ---------- */

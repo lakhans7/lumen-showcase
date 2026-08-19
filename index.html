@@ -5,8 +5,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    <title>ORBIT — Charge, reimagined</title>
-    <meta name="description" content="ORBIT wireless charging hub — a scroll-driven product story." />
+    <title>ORBIT — From distraction to a smarter ritual</title>
+    <meta name="description" content="ORBIT — a smart ring and wireless charging hub. A scroll-driven film about attention." />
   </head>
   <body>
     <div id="loader">
@@ -20,24 +20,24 @@
     <div id="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
 
     <canvas id="scene-canvas"></canvas>
+    <div id="scrim"></div>
 
     <div id="app">
       <header class="site-header">
         <span class="brand">ORBIT</span>
         <nav>
-          <a href="#design">Design</a>
-          <a href="#inside">Inside</a>
-          <a href="#color">Color</a>
-          <a href="#preorder" class="nav-cta">Pre-order</a>
+          <a href="#scene-ring">Ring</a>
+          <a href="#scene-hub">Hub</a>
+          <a href="#scene-reveal" class="nav-cta">Pre-order</a>
         </nav>
       </header>
 
       <main id="story">
         <section class="panel" id="hero" data-chapter="hero">
           <div class="panel-inner">
-            <p class="eyebrow reveal">Introducing</p>
+            <p class="eyebrow reveal">A short film about attention</p>
             <h1 class="display reveal">ORBIT</h1>
-            <p class="lede reveal">A wireless charging hub, carved from a single block of aluminum.</p>
+            <p class="lede reveal">From distraction to a smarter ritual.</p>
           </div>
           <div class="scroll-cue">
             <span>Scroll</span>
@@ -45,55 +45,122 @@
           </div>
         </section>
 
-        <section class="panel panel-right" id="design" data-chapter="design">
+        <section class="panel panel-left" id="scene-office" data-chapter="office">
           <div class="panel-inner">
-            <p class="eyebrow reveal">01 — Form</p>
-            <h2 class="headline reveal">One surface.<br />No seams.</h2>
-            <p class="body-text reveal">
-              Every curve is milled from a single billet, then hand-polished
-              to a mirror finish. What looks simple took eleven revisions to get right.
+            <p class="eyebrow reveal">Scene 01 — The Office</p>
+            <h2 class="headline reveal">It was supposed<br />to keep me connected.</h2>
+            <p class="body-text voiceover reveal">Instead, it kept pulling me away.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-right" id="scene-distraction" data-chapter="distraction">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Scene 02 — The Distraction</p>
+            <h2 class="headline reveal">Every buzz demanded<br />a second of attention.</h2>
+            <p class="body-text voiceover reveal">And a second became a habit.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="scene-ring" data-chapter="ring">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Scene 03 — The Ring</p>
+            <h2 class="headline reveal">Then I looked at something<br />I was already wearing.</h2>
+            <p class="body-text voiceover reveal">
+              What if the technology didn't need a screen?
+              What if it could simply… exist?
             </p>
           </div>
         </section>
 
-        <section class="panel panel-left" id="inside" data-chapter="inside">
+        <section class="panel panel-word" id="scene-question" data-chapter="question">
+          <div class="panel-inner panel-inner-wide">
+            <p class="eyebrow reveal">Scene 04 — The Question</p>
+            <p class="word-line reveal">Why can't a ring be smart?</p>
+            <p class="word-line word-line-muted reveal">And why does smart have to mean distracting?</p>
+          </div>
+        </section>
+
+        <section class="panel panel-left" id="scene-research" data-chapter="research">
           <div class="panel-inner">
-            <p class="eyebrow reveal">02 — Engineering</p>
-            <h2 class="headline reveal">Precision,<br />exposed.</h2>
-            <p class="body-text reveal">
-              Beneath the shell: a resonant coil array, a thermal-isolated
-              PCB, and a ring of ambient light that breathes while it charges.
+            <p class="eyebrow reveal">Scene 05 — The Research</p>
+            <h2 class="headline reveal">We started with<br />a simple question.</h2>
+            <p class="body-text voiceover reveal">
+              Then came months of research. How do you make something this
+              small powerful enough to disappear into your everyday life?
             </p>
           </div>
         </section>
 
-        <section class="panel panel-right" id="color" data-chapter="color">
+        <section class="panel panel-right" id="scene-journey" data-chapter="journey">
           <div class="panel-inner">
-            <p class="eyebrow reveal">03 — Finish</p>
-            <h2 class="headline reveal">Three finishes.<br />One character.</h2>
-            <p class="body-text reveal">Slate, Champagne, and Graphite — anodized, not painted.</p>
-            <div class="swatches">
+            <p class="eyebrow reveal">Scene 06 — The Journey</p>
+            <h2 class="headline reveal">Ideas are easy<br />to sketch.</h2>
+            <p class="body-text voiceover reveal">Making them real is different.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-word" id="scene-block" data-chapter="block">
+          <div class="panel-inner panel-inner-wide">
+            <p class="eyebrow reveal">Scene 07 — One Block of Aluminum</p>
+            <p class="word-line reveal">One block.</p>
+            <p class="body-text voiceover reveal centered">
+              We didn't want to assemble something that looked complicated.
+              We wanted to carve something beautiful from something simple.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel panel-left" id="scene-hub" data-chapter="hub">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Scene 08 — The Hub</p>
+            <h2 class="headline reveal">A wireless<br />charging hub.</h2>
+            <p class="body-text voiceover reveal">Carved from a single block of aluminum.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-right" id="scene-dock" data-chapter="dock">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Scene 09 — The Ring Meets The Hub</p>
+            <h2 class="headline reveal">A place for your ring<br />to disappear —</h2>
+            <p class="body-text voiceover reveal">and return when you do.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="scene-desk" data-chapter="desk">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Scene 10 — Back to the Desk</p>
+            <h2 class="headline reveal">Technology shouldn't<br />compete for your attention.</h2>
+            <p class="body-text voiceover reveal">It should give it back.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-word" id="scene-philosophy" data-chapter="philosophy">
+          <div class="panel-inner panel-inner-wide">
+            <p class="eyebrow reveal">Scene 11 — The Philosophy</p>
+            <p class="word-line reveal">One ring.</p>
+            <p class="word-line reveal">Zero distractions.</p>
+            <p class="word-line reveal">One place to charge.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-end" id="scene-reveal" data-chapter="reveal">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Scene 12 — The Reveal</p>
+            <h2 class="display display-tight reveal">Stay Connected.<br />Stay Undistracted.</h2>
+            <p class="body-text voiceover centered reveal">
+              Born from a distraction. Designed around focus.
+              Made from a single block of aluminum.
+              This is more than a charger — it's where your technology learns to be quiet.
+            </p>
+            <div class="swatches reveal">
               <button class="swatch active" data-color="slate" style="--sw:#8b93a1" aria-label="Slate"></button>
               <button class="swatch" data-color="champagne" style="--sw:#d8b984" aria-label="Champagne"></button>
               <button class="swatch" data-color="graphite" style="--sw:#3a3d42" aria-label="Graphite"></button>
             </div>
-          </div>
-        </section>
-
-        <section class="panel" id="glow" data-chapter="glow">
-          <div class="panel-inner">
-            <p class="eyebrow reveal">04 — Light</p>
-            <h2 class="headline reveal">It breathes<br />while it works.</h2>
-            <p class="body-text reveal">A single ring of light tells you everything — no screen required.</p>
-          </div>
-        </section>
-
-        <section class="panel panel-end" id="preorder" data-chapter="preorder">
-          <div class="panel-inner">
-            <p class="eyebrow reveal">Available now</p>
-            <h2 class="display reveal">Own the orbit.</h2>
-            <p class="lede reveal">$129 · Ships in 3–5 days</p>
-            <button class="cta-button reveal">Pre-order — $129</button>
+            <div class="cta-row reveal">
+              <button class="cta-button">Explore the Ring</button>
+              <button class="cta-button cta-button-ghost">Explore the Hub</button>
+            </div>
           </div>
         </section>
       </main>

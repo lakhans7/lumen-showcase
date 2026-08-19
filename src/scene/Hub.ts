@@ -16,18 +16,21 @@ interface ExplodePart {
   explodedRot: THREE.Euler;
 }
 
-export interface Product {
+export interface Hub {
   group: THREE.Group;
   metalMaterial: THREE.MeshPhysicalMaterial;
-  ringMaterial: THREE.MeshStandardMaterial;
+  glowRingMaterial: THREE.MeshStandardMaterial;
+  dockPoint: THREE.Object3D;
   setExplode(t: number): void;
   setColor(hex: number): void;
-  setRingIntensity(v: number): void;
+  setGlowIntensity(v: number): void;
+  setOpacity(v: number): void;
 }
 
-export function createProduct(): Product {
+export function createHub(): Hub {
   const group = new THREE.Group();
   const parts: ExplodePart[] = [];
+  const materials: THREE.Material[] = [];
 
   const metalMaterial = new THREE.MeshPhysicalMaterial({
     color: COLORWAYS.slate,
@@ -36,7 +39,9 @@ export function createProduct(): Product {
     clearcoat: 0.6,
     clearcoatRoughness: 0.25,
     envMapIntensity: 1.3,
+    transparent: true,
   });
+  materials.push(metalMaterial);
 
   const glassMaterial = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
@@ -47,15 +52,19 @@ export function createProduct(): Product {
     ior: 1.45,
     clearcoat: 1,
     envMapIntensity: 1.6,
+    transparent: true,
   });
+  materials.push(glassMaterial);
 
-  const ringMaterial = new THREE.MeshStandardMaterial({
+  const glowRingMaterial = new THREE.MeshStandardMaterial({
     color: ACCENT,
     emissive: ACCENT,
     emissiveIntensity: 0.6,
     roughness: 0.4,
     metalness: 0.2,
+    transparent: true,
   });
+  materials.push(glowRingMaterial);
 
   const coilMaterial = new THREE.MeshStandardMaterial({
     color: 0xb87333,
@@ -63,7 +72,9 @@ export function createProduct(): Product {
     emissiveIntensity: 0.15,
     roughness: 0.35,
     metalness: 0.8,
+    transparent: true,
   });
+  materials.push(coilMaterial);
 
   const pcbMaterial = new THREE.MeshStandardMaterial({
     color: 0x0d1f16,
@@ -71,7 +82,9 @@ export function createProduct(): Product {
     emissiveIntensity: 0.25,
     roughness: 0.6,
     metalness: 0.1,
+    transparent: true,
   });
+  materials.push(pcbMaterial);
 
   // --- body -----------------------------------------------------------
   const body = new THREE.Mesh(
@@ -97,13 +110,18 @@ export function createProduct(): Product {
     explodedRot: new THREE.Euler(0, Math.PI * 0.4, 0),
   });
 
-  // --- light ring ---------------------------------------------------
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.035, 16, 128), ringMaterial);
-  ring.rotation.x = Math.PI / 2;
-  ring.position.set(0, -0.29, 0);
-  group.add(ring);
+  // --- dock point (where the smart ring magnetically lands) --------------
+  const dockPoint = new THREE.Object3D();
+  dockPoint.position.set(0, 0.32, 0);
+  group.add(dockPoint);
+
+  // --- accent light ring ---------------------------------------------------
+  const glowRing = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.035, 16, 128), glowRingMaterial);
+  glowRing.rotation.x = Math.PI / 2;
+  glowRing.position.set(0, -0.29, 0);
+  group.add(glowRing);
   parts.push({
-    mesh: ring,
+    mesh: glowRing,
     rest: new THREE.Vector3(0, -0.29, 0),
     exploded: new THREE.Vector3(0, -0.95, 0),
     restRot: new THREE.Euler(Math.PI / 2, 0, 0),
@@ -183,9 +201,25 @@ export function createProduct(): Product {
     metalMaterial.color.set(hex);
   }
 
-  function setRingIntensity(v: number) {
-    ringMaterial.emissiveIntensity = v;
+  function setGlowIntensity(v: number) {
+    glowRingMaterial.emissiveIntensity = v;
   }
 
-  return { group, metalMaterial, ringMaterial, setExplode, setColor, setRingIntensity };
+  function setOpacity(v: number) {
+    group.visible = v > 0.001;
+    for (const mat of materials) {
+      (mat as THREE.MeshStandardMaterial).opacity = v;
+    }
+  }
+
+  return {
+    group,
+    metalMaterial,
+    glowRingMaterial,
+    dockPoint,
+    setExplode,
+    setColor,
+    setGlowIntensity,
+    setOpacity,
+  };
 }
