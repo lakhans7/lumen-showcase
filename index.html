@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>ORBIT — Charge, reimagined</title>
+    <meta name="description" content="ORBIT wireless charging hub — a scroll-driven product story." />
+  </head>
+  <body>
+    <div id="loader">
+      <div id="loader-inner">
+        <span class="loader-mark">ORBIT</span>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        <span class="loader-pct">0%</span>
+      </div>
+    </div>
+
+    <div id="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+    <canvas id="scene-canvas"></canvas>
+
+    <div id="app">
+      <header class="site-header">
+        <span class="brand">ORBIT</span>
+        <nav>
+          <a href="#design">Design</a>
+          <a href="#inside">Inside</a>
+          <a href="#color">Color</a>
+          <a href="#preorder" class="nav-cta">Pre-order</a>
+        </nav>
+      </header>
+
+      <main id="story">
+        <section class="panel" id="hero" data-chapter="hero">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Introducing</p>
+            <h1 class="display reveal">ORBIT</h1>
+            <p class="lede reveal">A wireless charging hub, carved from a single block of aluminum.</p>
+          </div>
+          <div class="scroll-cue">
+            <span>Scroll</span>
+            <div class="scroll-cue-line"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-right" id="design" data-chapter="design">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">01 — Form</p>
+            <h2 class="headline reveal">One surface.<br />No seams.</h2>
+            <p class="body-text reveal">
+              Every curve is milled from a single billet, then hand-polished
+              to a mirror finish. What looks simple took eleven revisions to get right.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel panel-left" id="inside" data-chapter="inside">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">02 — Engineering</p>
+            <h2 class="headline reveal">Precision,<br />exposed.</h2>
+            <p class="body-text reveal">
+              Beneath the shell: a resonant coil array, a thermal-isolated
+              PCB, and a ring of ambient light that breathes while it charges.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel panel-right" id="color" data-chapter="color">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">03 — Finish</p>
+            <h2 class="headline reveal">Three finishes.<br />One character.</h2>
+            <p class="body-text reveal">Slate, Champagne, and Graphite — anodized, not painted.</p>
+            <div class="swatches">
+              <button class="swatch active" data-color="slate" style="--sw:#8b93a1" aria-label="Slate"></button>
+              <button class="swatch" data-color="champagne" style="--sw:#d8b984" aria-label="Champagne"></button>
+              <button class="swatch" data-color="graphite" style="--sw:#3a3d42" aria-label="Graphite"></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="glow" data-chapter="glow">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">04 — Light</p>
+            <h2 class="headline reveal">It breathes<br />while it works.</h2>
+            <p class="body-text reveal">A single ring of light tells you everything — no screen required.</p>
+          </div>
+        </section>
+
+        <section class="panel panel-end" id="preorder" data-chapter="preorder">
+          <div class="panel-inner">
+            <p class="eyebrow reveal">Available now</p>
+            <h2 class="display reveal">Own the orbit.</h2>
+            <p class="lede reveal">$129 · Ships in 3–5 days</p>
+            <button class="cta-button reveal">Pre-order — $129</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>© 2026 Orbit Studio</span>
+        <span>Designed &amp; rendered in the browser</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
